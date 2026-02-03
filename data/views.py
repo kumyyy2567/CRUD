@@ -32,10 +32,12 @@ def add_employee(request):
     else:
         empno = int(request.POST.get("empno"))
         ename = request.POST.get("ename")
+        job  = request.POST.get("job")
         salary = Decimal(request.POST.get("salary"))
         emp = Employee(
             empno=empno,
             ename=ename,
+            job=job,
             salary=salary
         )
         emp.save()
@@ -56,6 +58,7 @@ def update(request, empno):
     if request.method == "POST":
         # Update fields from form
         emp.ename = request.POST.get("ename")
+        emp.job  =  request.POST.get("job")
         emp.salary = Decimal(request.POST.get("salary"))
         emp.save()
         return redirect("emplist")

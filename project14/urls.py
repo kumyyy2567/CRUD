@@ -23,7 +23,6 @@ urlpatterns = [
     path("",list_employee,name = "emplist"),
     path("empadd/",add_employee),
     path("delete/<int:empno>/", delete, name="empdelete"),
-    
     path("update/<int:empno>/", update, name="empupdate"),
 
     
